@@ -1,0 +1,1052 @@
+/* ------------------------------------------------------------ */
+/* reset */
+h1,h2,h3,p,ul,li,ol,dl,dd,dt,body{margin:0;padding:0;}
+ul,li,ol{list-style:none;}
+h1,h2,h3,strong{font-weight:normal;}
+em{font-style: normal;}
+a{outline:none;}
+img{border:0;outline:none;display:block;}
+
+body{
+    font: 14px/1.5 "Microsoft YaHei","PingFang SC","Hiragino Sans GB","Source Han Sans SC",Arial,sans-serif;color:#000000;
+}
+/* 页面背景：淡斜纹纹理 + 自上而下极浅渐变，顶部保持纯白 */
+html{
+    background-color: #F4F5F7;
+}
+body{
+    background-color: #FCFCFD;
+    background-image: url("../images/bg-tile.png"), linear-gradient(180deg,#FFFFFF 0%,#FCFCFD 45%,#F1F3F6 100%);
+    background-repeat: repeat, no-repeat;
+    background-attachment: fixed, fixed;
+    background-size: 24px 24px, 100% 100%;
+}
+/* ------------------------------------------------------------ */
+/* layout */
+#doc1,#doc2{width:960px;margin:0 auto;}
+/* 首页内容做成浮在白卡上：白底 + 发丝描边 + 柔和投影，背景纹理只在两侧露出 */
+#doc1,#doc2{
+    background-color: #FFFFFF;
+    margin: 10px auto 22px;
+    box-shadow: 0 0 0 1px #EAECEF, 0 10px 30px rgba(24,40,80,.07);
+}
+#hd{
+    font-size: 12px;
+    height: 167px;
+    position: relative;
+    z-index:1;
+}
+
+#bd{overflow:hidden;*zoom:1;}
+#ft{*margin-top:15px;_margin-top:0;}
+.yao-b{
+    float:left;
+    width:228px;
+    border:1px solid #CDCDCD;
+}
+#yao-main{
+    float:right;
+    width:100%;
+    margin-left:-245px;
+}
+#yao-main .yao-b{
+    float:none;
+    width:auto;
+    margin-left:245px;
+    border-width:0;
+    *width:715px;
+}
+/* ------------------------------------------------------------ */
+/* global */
+a{
+    text-decoration:none;
+    color:#000000;
+}
+.yd-green{color:#000000;}
+.yd-red{color:#000000;}
+.spline{
+    color:#000000;
+    margin:0 5px;
+}
+a:hover,
+#top a:hover,
+#doc2 a:hover{
+    text-decoration:underline;
+    color:#000000;
+}
+.clearfix:after{
+    content:'.';
+    display:block;
+    visibility:hidden;
+    height:0;
+    line-height:0;
+    font-size:0;
+    clear:both;
+}
+.clearfix{zoom:1;}
+/* ------------------------------------------------------------ */
+/* top */
+#top{
+    height:30px;
+    line-height:30px;
+    background-color:#FBFBFB;
+    font-size:13px;
+}
+#top,
+#top a{
+    color:#000000;
+}
+.top-wrap{
+    position:relative;
+    width:960px;
+    margin:0 auto;
+    z-index:2;
+}
+
+.username{
+    background:url(../images/sarrow2.png) no-repeat 147px  10px;
+    margin:0 5px;
+    border: 1px solid #DEDEDE;
+    padding: 5px 13px 5px 5px;
+    cursor: pointer;
+}
+#top a.username{
+    text-decoration:none;
+    color:#000000;
+    width: 130px;
+    padding: 0 20px 0 7px;
+    vertical-align: middle;
+    display: inline-block;
+    height: 20px;
+    line-height:20px;
+    cursor: pointer;
+    text-align: left;
+}
+
+.email{
+    padding:0 0 0 19px;
+    margin: 0 3px;
+    background:url(../images/email.png) no-repeat 0 center;
+}
+
+.logo,#weatherWrap,#calendarWrap,#adao{
+    position:absolute;
+    top:0;
+    height:76px;
+}
+/* ------------------------------------------------------------ */
+/* logo */
+.logo{
+    left:0;
+    width:160px;
+    background:url(../images/logo.jpg) no-repeat 0 0;
+    overflow:hidden;
+    text-indent:-999px;
+}
+/* ------------------------------------------------------------ */
+/* 天气预报 */
+
+#weatherWrap .area{
+    background: url("../images/sarrow.png") no-repeat right 0;
+    cursor: pointer;
+/*left: 15px;*/
+    padding: 0 16px 0 0;
+    position: absolute;
+    top: 32px;
+    z-index: 2;
+}
+#weatherWrap .today,
+
+/* ------------------------------------------------------------ */
+/* 城市弹出框 */
+
+#areaSelect .province-wrap,
+
+#areaSelect .province a,
+#areaSelect .city a{
+    border: 1px solid #FFFFFF;
+    float: left;
+    height: 23px;
+    line-height: 23px;
+    margin-bottom: 1px;
+    text-align: center;
+    color:#000000;
+}
+#weatherWrap #areaSelect div a.selected{
+    background-color: #9EDFC8;
+    color:#FFFFFF;
+    font-weight:bold;
+}
+#areaSelect .province a:hover,
+#areaSelect .city a:hover{
+    background-color: #FFFEEE;
+    border:1px solid #F6F3C1;
+    text-decoration: none;
+    color:#000000;
+}
+
+#areaSelect .city  a{
+    width: 108px;
+}
+/* ------------------------------------------------------------ */
+/* 日历 */
+
+#calendarWrap p.date{
+    border-bottom: 1px dotted #FF7F00;
+    margin-top: 15px;
+    padding-bottom: 10px;
+}
+#calendarWrap p.qa{
+}
+/* ------------------------------------------------------------ */
+/* 广告 */
+
+/* ------------------------------------------------------------ */
+/* 搜索 */
+#searchWrap{
+    background-color: #F3F3F3;
+    bottom: 15px;
+    height: 76px;
+    position: absolute;
+    width: 100%;
+}
+#logos{
+    cursor: pointer;
+    height: 42px;
+    left: 10px;
+    position: absolute;
+    top: 38px;
+    width: 156px;
+}
+#logos a{
+    display: block;
+    height: 42px;
+    line-height: 42px;
+    overflow: hidden;
+}
+#logos img{
+    display: inline-block;
+    height: 36px;
+    margin: 0 8px 0 0;
+    vertical-align: middle;
+    width: 36px;
+}
+#logos em{
+    color:#000000;
+    font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Source Han Sans SC",Arial,sans-serif;
+    font-size: 26px;
+    font-style: normal;
+    font-weight: bold;
+    letter-spacing: 0;
+    vertical-align: middle;
+}
+#logos span{
+    background: url("../images/sarrow2.png") no-repeat 0 0;
+    height: 4px;
+    overflow: hidden;
+    position: absolute;
+    right: 3px;
+    top: 19px;
+    width: 7px;
+}
+
+.lg-youdao-hover,
+.lg-google-hover,
+.lg-baidu-hover,
+
+.logos-ctn a.lg-youdao:hover,
+
+.logos-ctn a.lg-google:hover,
+
+.logos-ctn a.lg-baidu:hover,
+
+/*二级页面-------------------------------------------*/
+#doc1 #hd{
+    height:103px;
+}
+#doc1 #searchWrap{
+    background-color:#fff;
+    bottom:10px;
+    height: 90px;
+}
+#doc1 #searchWrap a.logo{
+    position:absolute;
+    top:18px;
+    height:76px;
+    left:60px;
+}
+
+#doc1  .cnav-list  li{
+    width:auto;
+}
+#doc1  .cnav-list  li a{
+    width:58px;
+}
+#doc1 .cnav-list  li span.spline{
+    width:12px;
+    line-height: 24px;
+}
+
+#crumble{
+    margin-bottom:10px;
+    font-size:13px;
+}
+#crumble a,#crumble span{
+    color:#000000;
+}
+#doc1 #bd div.mod-secpage .hd{
+    border:1px solid #ECECEC;
+    height:32px;
+    line-height:32px;
+}
+#doc1 #bd div.mod-secpage .hd h2{
+    margin-left:12px;
+}
+#doc1 #bd div.mod-secpage .hd .dotline{
+    left:0px;
+    top: 9px;
+}
+
+#doc1 #bd div.mod-secpage .hd h2{
+    font-weight:bold;
+    color:#000000;
+}
+#doc1 #bd div.mod-secpage span{
+    float: left;
+    margin: 16px 0 1px;
+    width: 190px;
+    _width: 189px;
+}
+#doc1 #bd div.mod-secpage .bd{
+    padding:10px 0 0 10px;
+}
+#back{
+    display:block;
+    height:40px;
+    width:116px;
+    font-size:14px;
+    color:#FFFFFF;
+    background:url("../images/back.png") no-repeat 0 0;
+    margin:0 auto;
+    text-align:center;
+    line-height:40px;
+    text-decoration:none;
+    cursor:pointer;
+    margin-top:35px;
+}
+
+#doc1 #ft #icp{
+    border-top: 1px solid #e2e2e2;
+    margin-top: 20px;
+    padding-top:10px;
+}
+
+/* ------------------------------------------------------------ */
+/* 搜索引擎选择（搜索框上方的一排“图标 + 名称”，由 js/nav.js 生成） */
+#searchEngines{
+    left: 170px;
+    position: absolute;
+    top: 6px;
+    font-size: 0;
+    line-height: 0;
+}
+#searchEngines label{
+    background: #EDEDED;
+    border-radius: 2px;
+    color:#000000;
+    cursor: pointer;
+    display: inline-block;
+    font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Source Han Sans SC",Arial,sans-serif;
+    font-size: 14px;
+    line-height: 20px;
+    margin: 0 5px 0 0;
+    padding: 5px 10px 5px 8px;
+    *display: inline;
+    zoom: 1;
+}
+#searchEngines label:hover{
+    background: #FFFFFF;
+}
+#searchEngines label.cur{
+    background: #FF7F00;
+    color:#FFFFFF;
+}
+#searchEngines input{
+    display: none;
+}
+#searchEngines img{
+    display: inline-block;
+    height: 18px;
+    margin: 0 6px 0 0;
+    vertical-align: -4px;
+    width: 18px;
+}
+#searchEngines label.cur img{
+    opacity: .95;
+}
+#searchEngines span{
+    display: inline;
+}
+/* ------------------------------------------------------------ */
+/* 搜索热门关键字 */
+
+/* ------------------------------------------------------------ */
+/* 侧边栏 mod-side */
+.oneborder{
+    border:1px solid #FFFFFF;
+    background-color:#F9F9F9;
+}
+.mod-side{
+    margin: 4px 11px 16px 14px;
+    position: relative;
+}
+.mod-side .hd{
+    border-bottom:1px solid #FFFFFF;
+}
+.mod-side h2{
+    font-size:14px;
+    font-weight:bold;
+    border-bottom:1px solid #E3E3E3;
+}
+.mod-side h2 span{
+    border-bottom: 1px solid #FF7F00;
+    bottom: -1px;
+    float: left;
+    height: 40px;
+    line-height: 40px;
+    position: relative;
+}
+/* ------------------------------------------------------------ */
+/* mod-tools */
+.mod-tools{}
+.mod-tools ul{}
+.mod-tools li{
+    height: 24px;
+    line-height: 24px;
+    margin: 7px 0 8px;
+    position: relative;
+
+}
+img.tools-icon{
+    width:16px;
+    height:16px;
+    vertical-align:middle;
+    display:inline;
+}
+.mod-tools strong{margin: 0 0 0 2px;}
+.mod-tools em{
+    font-size: 13px;
+    position: absolute;
+    right: 0;
+    top: 0;
+}
+.mod-tools em a{color:#000000;}
+/* ------------------------------------------------------------ */
+/* mod-news */
+.mod-news{font-size: 13px;}
+.mod-news span, .mod-news a{color:#000000;font-size:13px;line-height:20px;}
+.mod-news .bd{border-top: 1px dotted #DFDFDF;}
+.mod-news h3{
+    font-weight: bold;
+    margin: 16px 0 3px;
+}
+.mod-news ul{}
+.mod-news li{
+    margin: 8px 0;
+    text-overflow: clip;
+    white-space: nowrap;
+    overflow: hidden;
+    _width:201px;
+}
+.mod-news li span{margin: 0 3px 0 0;}
+/* ------------------------------------------------------------ */
+/* mod-scommon */
+.mod-scommon{
+
+}
+.mod-scommon .bd{
+/*width:174px;*/
+    overflow:hidden;
+}
+.mod-scommon .bd div{
+    width:200px;
+}
+.mod-scommon .bd span{
+    float: left;
+    text-align: center;
+    margin: 13px 0 1px;
+    width: 49px;
+}
+.mod-scommon .bd a{color:#000000;}
+/* ------------------------------------------------------------ */
+/* #yao-main .yao-b */
+.mod{
+    margin:0 0 15px;
+}
+.mod .hd{
+    background-color: #FAFAFA;
+    border-bottom: 1px solid #ECECEC;
+    border-top: 1px solid #ECECEC;
+    height: 39px;
+    line-height: 39px;
+    position: relative;
+}
+.mod h2{
+    font-size: 14px;
+    margin-left: 20px;
+}
+.mod h2 a{color:#000000;}
+.mod .dotline{
+    background-color: #FF7F00;
+    height: 13px;
+    left: 1px;
+    overflow: hidden;
+    position: absolute;
+    top: 13px;
+    width: 3px;
+}
+.mod .bd{overflow:hidden;*zoom:1;}
+.mod dl{
+    margin: 2px 0 15px 16px;
+    overflow:hidden;
+    *zoom:1;
+}
+.mod dt,.mod dd{
+    float: left;
+    margin: 16px 0 0;
+    width: 98px;
+}
+.mod dt{width: 63px;}
+.mod dd{}
+.mod dd.more{width: 48px;}
+.mod dd.more a{
+    color:#000000;
+    font-size: 13px;
+}
+/* ------------------------------------------------------------ */
+/* recommendLinks */
+#recommendLinks{
+    border: 1px solid #CDCDCD;
+    padding: 10px 0 13px;
+}
+#recommendLinks span{
+    float: left;
+    margin: 8px 0;
+    text-align: center;
+    width: 115px;
+}
+/* ------------------------------------------------------------ */
+/* bottomNav */
+#bottomNav{
+    background-color: #F9F9F9;
+    border-top: 1px solid #FF7F00;
+    margin: 0 0 15px;
+    overflow: hidden;
+    padding: 6px 0 0;
+    *zoom:1;
+}
+#bottomNav dl{
+    margin: 18px 0 18px 42px;
+    overflow: hidden;
+    position: relative;
+    *zoom:1;
+}
+#bottomNav dt, #bottomNav dd{float: left;}
+#bottomNav dt{
+    color:#000000;
+    width: 98px;
+}
+#bottomNav dd{margin: 0 22px 0 0;}
+#bottomNav dd.more{
+    margin: 0;
+    position: absolute;
+    right: 22px;
+    top: 0;
+}
+#bottomNav dd.more a{
+    color:#000000;
+    font-size: 13px;
+}
+#bottomNav dd.more a:hover{
+    color:#000000;
+}
+/* ------------------------------------------------------------ */
+/* icp */
+#icp, #icp a{
+    color:#000000;
+}
+#icp{
+    font-size: 13px;
+    margin: 35px 0;
+    text-align: center;
+    line-height: 30px;
+}
+.csearch-box{
+    position:absolute;
+    left:170px;
+    top:9px;
+    z-index:1;
+}
+#doc1 .csearch-box{
+    left:240px;
+}
+/* 首页搜索框（左侧大logo，上方一排引擎tab，无垂搜tabs） */
+#doc2 #hd{
+    height: 179px;
+}
+#doc2 #searchWrap{
+    height: 88px;
+    background-color: #F2F2F3;
+    background-image: none;
+}
+#doc2 .csearch-box{
+    top:40px;
+}
+.cnav-list{
+    margin:0 0 0 2px;
+}
+.cnav-list li{
+    float:left;
+    font-size:14px;
+    width:42px;
+    text-align:center;
+}
+#doc2 .cnav-list li{margin:0 16px 0 0;}
+#doc1 .cnav-list li a{width: 70px;}
+.cnav-list li a{
+    display:block;
+    padding:5px 0;
+    padding:4px 0\9;
+    color:#000000;
+    font-family: Arial,sans-serif;
+}
+.cnav-list .current a{
+    font-weight:bold;
+    color:#000000;
+    border-bottom:2px solid #c60a00;
+}
+.cnav-list .current a:hover{
+    cursor:default;
+    color:#000000;
+}
+.cnav-list li a:hover{
+    border-bottom:2px solid #c60a00;
+    text-decoration:none !important;
+    color:#000000;;
+}
+.s-inpt-w,.s-btn-w{
+    background:url(../images/pic.gif) no-repeat;
+}
+.c-fm-w{
+    position:relative;
+    display:inline-block;
+    z-index:2;
+    margin:1px 0 0 0;
+    width:593px !important;
+}
+/* 首页搜索框加宽（子页面保持原宽度） */
+#doc2 .c-fm-w{
+    width:780px !important;
+}
+/* 首页搜索按钮：浅灰渐变 + 细边框 + 加粗文字 */
+#doc2 .s-btn-w{
+    background-image: none;
+    height: 37px;
+    width: 88px;
+}
+#doc2 .s-btn{
+    background-image: linear-gradient(180deg,#FCFCFC 0%,#E8E8E8 100%);
+    border: 1px solid #C4C4C4;
+    color:#FFFFFF;
+    font-size: 15px;
+    height: 35px;
+    width: 86px;
+}
+#doc2 .s-btn-w:hover .s-btn,
+#doc2 .s-btn:hover{
+    background-image: linear-gradient(180deg,#F4F4F4 0%,#DEDEDE 100%);
+    border-color: #B6B6B6;
+}
+.s-inpt-w {
+    display:inline-block;
+    width:451px;
+    height:37px;
+    background-position:0 -67px;
+    vertical-align: top;
+}
+.s-inpt {
+    border:none;
+    background:transparent;
+    width:441px;
+    font: 17px arial;
+    height: 25px;
+    padding: 7px 5px 3px;
+    padding: 9px 5px 2px\9;
+    outline:none;
+}
+.s-btn-w {
+    display:inline-block;
+    height: 37px;
+    width: 88px;
+}
+.s-btn-w:hover{
+    background-position:-176px 0;
+}
+.s-btn-w:active{
+    background-position:-88px 0;
+}
+.s-btn {
+    cursor:pointer;
+    height: 34px;
+    width: 88px;
+    font-size: 14px;
+    font-weight: bold;
+    text-align:center;
+    border:none;
+    background:none;
+}
+
+
+
+
+
+p.c_fcopyright{
+    font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Source Han Sans SC",Arial,sans-serif;
+}
+
+/* =============================================================
+   2026-12-18 全站链接列表「表格化」
+   细边框单元格 + 浅绿表头（#CDEBDF 线条 / #F0F6FC 底色）
+   ============================================================= */
+/* ---------- 1) 右栏网址列表 .mod dl ---------- */
+.mod .hd{
+    background-color: #169A6C;
+    border-bottom-color: #04724C;
+    border-top-color: #04724C;
+}
+.mod dl{
+    border-left: 1px solid #CDEBDF;
+    border-top: 1px solid #CDEBDF;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: 62px repeat(7, 1fr);
+    margin: 0 0 14px 16px;
+    padding: 0;
+}
+.mod dt, .mod dd{
+    border: 1px solid #CDEBDF;
+    border-width: 0 1px 1px 0;
+    box-sizing: border-box;
+    height: 30px;
+    line-height: 30px;
+    margin: 0;
+    min-width: 0;
+    overflow: hidden;
+    padding: 0 4px;font-size: 13px;
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.mod dt{
+    background-color: #D8F3E9;
+    grid-column: 1;
+    padding: 0 2px;
+    text-align: center;
+}
+.mod dt a{color:#000000;}
+.mod dd.more{text-align: center;}
+.mod dd.more a{color:#000000;}
+.mod dd:hover{background-color: #9EDFC8;}
+
+/* ---------- 2) 右栏推荐网址 #recommendLinks ---------- */
+#recommendLinks{
+    border: 0;
+    border-left: 1px solid #CDEBDF;
+    border-top: 1px solid #CDEBDF;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    padding: 0;
+}
+#recommendLinks span{
+    border: 1px solid #CDEBDF;
+    border-width: 0 1px 1px 0;
+    box-sizing: border-box;
+    display: block;
+    height: 32px;
+    line-height: 32px;
+    margin: 0;
+    min-width: 0;
+    overflow: hidden;
+    padding: 0 4px;
+    text-align: center;
+    white-space: nowrap;
+}
+#recommendLinks span:hover{background-color: #9EDFC8;}
+
+/* ---------- 3) 左栏四列列表 .mod-scommon ---------- */
+.mod-side .hd{
+    background-color: #169A6C;
+    border-bottom-color: #04724C;
+}
+.mod-side h2{border-bottom-color: #04724C;}
+.mod-scommon .bd{padding-bottom: 6px;}
+.mod-scommon .bd div{
+    border-left: 1px solid #CDEBDF;
+    border-top: 1px solid #CDEBDF;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    width: 100%;
+}
+.mod-scommon .bd span{
+    border: 1px solid #CDEBDF;
+    border-width: 0 1px 1px 0;
+    box-sizing: border-box;
+    height: 28px;
+    line-height: 28px;
+    margin: 0;
+    min-width: 0;
+    overflow: hidden;
+    padding-left: 8px;
+    text-align: left;
+    white-space: nowrap;
+}
+.mod-scommon .bd span:hover{background-color: #9EDFC8;}
+
+/* ---------- 4) 子页分类列表 .mod-secpage ---------- */
+#doc1 #bd div.mod-secpage .hd{
+    background-color: #169A6C;
+    border-color: #04724C;
+}
+#doc1 #bd div.mod-secpage .bd{
+    border-left: 1px solid #CDEBDF;
+    border-top: 1px solid #CDEBDF;
+    padding: 0;
+}
+#doc1 #bd div.mod-secpage span{
+    border: 1px solid #CDEBDF;
+    border-width: 0 1px 1px 0;
+    box-sizing: border-box;
+    float: left;
+    height: 32px;
+    line-height: 32px;
+    margin: 0;
+    overflow: hidden;
+    padding: 0 10px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 16.6667%;
+}
+#doc1 #bd div.mod-secpage span:hover{background-color: #9EDFC8;}
+
+/* ---------- 5) 页脚常用网站 #bottomNav ---------- */
+#bottomNav dl{
+    border-left: 1px solid #CDEBDF;
+    border-top: 1px solid #CDEBDF;
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: wrap;
+    margin: 10px 42px;
+    overflow: visible;
+    position: static;
+}
+#bottomNav dt, #bottomNav dd{
+    border: 1px solid #CDEBDF;
+    border-width: 0 1px 1px 0;
+    box-sizing: border-box;
+    float: none;
+    height: 28px;
+    line-height: 28px;
+    margin: 0;
+    overflow: hidden;
+    padding: 0 4px;
+    text-align: center;
+    white-space: nowrap;
+}
+#bottomNav dt{
+    background-color: #D8F3E9;
+    flex: 0 0 88px;
+}
+#bottomNav dd{
+    flex: 1 1 0;
+    min-width: 0;
+}
+#bottomNav dd.more{
+    flex: 0 0 62px;
+    margin: 0;
+    position: static;
+    right: auto;
+    top: auto;
+}
+#bottomNav dd:hover{background-color: #9EDFC8;}
+
+/* ---------- 6) 左栏实用工具：两列单元格 ---------- */
+.mod-tools ul{
+    border-left: 1px solid #CDEBDF;
+    border-top: 1px solid #CDEBDF;
+}
+.mod-tools li{
+    border: 1px solid #CDEBDF;
+    border-width: 0 1px 1px 0;
+    box-sizing: border-box;
+    height: 32px;
+    line-height: 32px;
+    margin: 0;
+    padding: 0 8px;
+}
+.mod-tools li:hover{background-color: #9EDFC8;}
+.mod-tools em{
+    border-left: 1px solid #CDEBDF;
+    box-sizing: border-box;
+    height: 32px;
+    line-height: 32px;
+    padding: 0 10px;
+    right: 0;
+    text-align: left;
+    top: 0;
+    width: 112px;
+}
+
+/* ---------- 7) 列表/正文文字统一纯黑 ---------- */
+#top, #top a,
+#weatherWrap a,
+#hotKeywords a, #hotKeywords span a,
+.mod-news, .mod-news a, .mod-news span,
+.mod-tools em a,
+.mod-scommon .bd a,
+.mod dt a, .mod dd a, .mod dd.more a,
+#recommendLinks a, #recommendLinks span,
+#doc1 #bd div.mod-secpage span a,
+#doc1 #bd div.mod-secpage .hd h2,
+#bottomNav dt, #bottomNav dd a, #bottomNav dd.more a,
+#icp, #icp a,
+#crumble a, #crumble span{
+    color:#000000;
+}
+
+/* 日期/天气区一并纯黑 */
+#calendarWrap, #calendarWrap a, #calendarWrap p, #calendarWrap p.date, #calendarWrap p.qa,
+#weatherWrap, #weatherWrap a{
+    color:#000000;
+}
+
+/* 模块标题一并纯黑（原红色 #C60808） */
+.mod h2 a,
+#doc1 #bd div.mod-secpage .hd h2 a,
+#bottomNav dt{
+    color:#000000;
+}
+
+/* ---------- 8) 热门新闻：标题右侧“更多” + 条目标题单行省略 ---------- */
+.mod-news h3{position:relative}
+.mod-news h3 .more{float:right;font-weight:normal;font-size:13px;color:#000000;margin-right:2px}
+.mod-news h3 .more:hover{color:#000000;text-decoration:underline}
+.mod-news li{text-overflow:ellipsis;_width:201px}
+
+/* ============================================================ */
+/* 头部改版：仿「天衍网」——细链接条 / logo+日历+五日天气 / 引擎标签+搜索条 */
+/* ============================================================ */
+#top{height:auto;line-height:normal;background:#FFFFFF;border-bottom:1px solid #E5E5E5;padding:0;}
+#top .top-wrap{width:960px;margin:0 auto;padding:9px 0;display:flex;align-items:center;justify-content:space-between;position:static;z-index:2;}
+#top .top-links a{color:#000000;margin-right:20px;text-decoration:none;font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Source Han Sans SC",Arial,sans-serif;font-size:14px;}
+#top .top-links a:hover{color:#000000;text-decoration:underline;}
+#top .top-sethome{color:#000000;text-decoration:none;font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Source Han Sans SC",Arial,sans-serif;font-size:14px;}
+#top .top-sethome:hover{color:#000000;}
+#top .top-sethome svg{vertical-align:-2px;margin-right:5px;}
+
+#doc2 #hd,#doc1 #hd{height:auto;padding:14px 0 0;position:relative;font-size:14px;}
+.hd-top{display:flex;align-items:center;padding:0 12px 12px;border-bottom:1px solid #E5E5E5;}
+.hd-logo{display:block;width:186px;flex:0 0 186px;text-decoration:none;line-height:0;}
+.hd-cal{padding:0 22px 0 6px;border-right:1px solid #EAEAEA;font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Source Han Sans SC",Arial,sans-serif;line-height:1.7;min-width:118px;}
+.hd-cal b{display:block;font-size:15px;color:#000000;font-weight:normal;white-space:nowrap;}
+.hd-cal span{display:block;font-size:13px;color:#000000;white-space:nowrap;}
+.hd-weather{flex:1;display:flex;align-items:center;justify-content:flex-end;padding-left:18px;min-width:0;}
+.wt-city{font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Source Han Sans SC",Arial,sans-serif;font-size:14px;color:#000000;text-align:center;padding-right:14px;flex:0 0 auto;line-height:1.6;white-space:nowrap;}
+.wt-city em{display:block;font-size:12px;color:#000000;}
+.wt-list{display:flex;align-items:center;flex:0 1 auto;min-width:0;}
+.wt-item{width:104px;min-width:0;text-align:center;font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Source Han Sans SC",Arial,sans-serif;color:#000000;font-size:12px;line-height:1.6;}
+.wt-item b{display:block;font-size:12px;color:#000000;font-weight:normal;}
+.wt-item i{display:block;font-style:normal;font-size:24px;line-height:30px;font-family:'Segoe UI Emoji','Apple Color Emoji',sans-serif;}
+
+#doc2 #searchWrap,#doc1 #searchWrap{position:static;height:auto;background:#FFFFFF;border:1px solid #9EDFC8;margin:0 12px 14px;padding:8px 10px 10px;}
+#searchWrap .se-bar{display:flex;align-items:center;flex-wrap:wrap;padding:2px 0 9px 96px;}
+#searchWrap .se-chip{display:inline-flex;align-items:center;height:26px;padding:0 9px;margin-right:6px;font-size:14px;color:#000000;text-decoration:none;font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Source Han Sans SC",Arial,sans-serif;border:1px solid transparent;border-radius:2px;cursor:pointer;line-height:24px;}
+#searchWrap .se-chip img{width:16px;height:16px;margin-right:5px;display:inline-block;}
+#searchWrap .se-chip:hover{background:#D8F3E9;text-decoration:none;color:#000000;}
+#searchWrap .se-chip.cur{background:#FF7F00;border-color:#FF7F00;color:#FFFFFF;}
+#searchWrap .se-main{display:flex;align-items:center;}
+#searchWrap #logos{position:static;left:auto;top:auto;width:auto;flex:0 0 auto;height:44px;margin-right:12px;cursor:pointer;}
+#searchWrap #logos a{height:44px;line-height:44px;}
+#searchWrap #logos img{width:34px;height:34px;margin:0 9px 0 0;display:inline-block;}
+#searchWrap #logos em{font-size:25px;}
+#searchWrap #logos span{display:none;}
+#searchWrap .csearch-box{position:static;left:auto;top:auto;flex:1;}
+#doc2 #searchWrap .c-fm-w,#doc1 #searchWrap .c-fm-w{display:flex;align-items:center;width:100%!important;margin:0;position:relative;}
+#searchWrap .s-inpt-w{background:none;display:flex;align-items:center;flex:1;width:auto!important;height:40px;border:1px solid #04724C;padding:0 9px;background:#FFFFFF;}
+#searchWrap .s-inpt{width:100%!important;height:26px;line-height:26px;padding:0;border:none;background:transparent;font:16px/26px "Microsoft YaHei",SimSun;color:#000000;outline:none;}
+#searchWrap .s-btn-w{background:none;width:auto!important;height:42px;flex:0 0 auto;margin-left:8px;}
+#searchWrap .s-btn{width:108px;height:42px;line-height:40px;background:#FF7F00;border:1px solid #FF7F00;color:#FFFFFF;font-size:16px;font-weight:normal;border-radius:2px;padding:0;cursor:pointer;font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Source Han Sans SC",Arial,sans-serif;}
+#searchWrap .s-btn:hover{background:#E06F00;border-color:#E06F00;}
+#searchWrap #searchEngines{position:static;left:auto;top:auto;display:flex;align-items:center;flex-wrap:wrap;font-size:0;line-height:0;}
+#searchWrap #searchEngines label{display:inline-flex;align-items:center;height:26px;margin:0 6px 0 0;padding:0 9px;background:#FFFFFF;border:1px solid transparent;border-radius:2px;font:14px/24px "Microsoft YaHei",SimSun;color:#000000;cursor:pointer;}
+#searchWrap #searchEngines label:hover{background:#D8F3E9;}
+#searchWrap #searchEngines label.cur{background:#FF7F00;border-color:#FF7F00;color:#FFFFFF;}
+#searchWrap #searchEngines img{width:16px;height:16px;margin-right:5px;display:inline-block;}
+#searchWrap #searchEngines span{display:inline;}
+#doc1 .cnav-list,#doc2 .cnav-list{display:none;}
+#searchWrap .sg-wrap{z-index:99;}
+/* ---------- 修正：grid/flex 子项不要固定宽度，否则整行溢出被卡片裁切 ---------- */
+.mod dl dt,.mod dl dd,.mod dl dd.more{width:auto;}
+#recommendLinks span{width:auto;}
+.mod-scommon .bd span{width:auto;}
+.mod-scommon .bd div{width:auto;}
+/* ---------- 修正：搜索条不能溢出卡片（input 在 flex 里的默认最小宽度导致） ---------- */
+#doc1 #searchWrap,#doc2 #searchWrap{width:auto;box-sizing:border-box;}
+#searchWrap .se-main,#searchWrap .csearch-box,#searchWrap .c-fm-w,
+#searchWrap .s-inpt-w,#searchWrap .s-inpt{min-width:0;}
+#searchWrap .s-inpt-w{flex:1 1 0;}
+/* ---------- 分类页内容区左右留白，与搜索条对齐 ---------- */
+#doc1 #bd{padding:0;box-sizing:border-box;}
+#doc1 #bd div.mod-secpage{margin:0 12px 10px;}
+#doc1 #crumble{margin:8px 12px;font-size:13px;}
+/* ===== 头部 LOGO 换图片 ===== */
+.hd-logo{width:186px;flex:0 0 186px;}
+.hd-logo .hd-logo-img{display:block;width:100%;height:auto;}
+
+
+/* =============================================================
+   2026-12-18 仿 2ck.cn 主题（最终覆盖块）
+   绿底模块头 #169A6C / 深绿下边线 #04724C / 橙强调 #FF7F00 /
+   薄荷绿悬停 #9EDFC8 / 网格线 #CDEBDF —— 只改配色，尺寸布局不变
+   ============================================================= */
+.mod .hd,
+.mod-side .hd,
+#doc1 #bd div.mod-secpage .hd {
+    background-color: #169A6C !important;
+    border-bottom-color: #04724C !important;
+    border-top-color: #169A6C !important;
+    border-color: #04724C !important;
+}
+.mod .hd h2, .mod .hd h2 a, .mod .hd h2 span,
+.mod-side .hd h2, .mod-side .hd h2 a, .mod-side .hd h2 span,
+#doc1 #bd div.mod-secpage .hd h2, #doc1 #bd div.mod-secpage .hd h2 a {
+    color: #FFFFFF !important;
+}
+.mod .dotline, #doc1 #bd div.mod-secpage .hd .dotline {
+    background-color: #FF7F00 !important;
+}
+.mod dt, #bottomNav dt { background-color: #D8F3E9 !important; }
+.mod dl, .mod dt, .mod dd,
+#recommendLinks, #recommendLinks span,
+.mod-scommon .bd div, .mod-scommon .bd span,
+#doc1 #bd div.mod-secpage .bd, #doc1 #bd div.mod-secpage span,
+#bottomNav dl, #bottomNav dt, #bottomNav dd,
+.mod-tools ul, .mod-tools li {
+    border-color: #CDEBDF !important;
+}
+.mod-tools em { border-left-color: #CDEBDF !important; }
+.mod dd:hover, #recommendLinks span:hover, .mod-scommon .bd span:hover,
+#doc1 #bd div.mod-secpage span:hover, #bottomNav dd:hover, .mod-tools li:hover {
+    background-color: #9EDFC8 !important;
+}
