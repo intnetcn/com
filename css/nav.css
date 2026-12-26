@@ -1172,3 +1172,179 @@ p.c_fcopyright{
     .mod dl{grid-template-columns:58px repeat(3,1fr);}
     #recommendLinks{grid-template-columns:repeat(3,1fr);}
 }
+
+/* =============================================================
+   2026-12-27 首页留言板（纯静态 · 无后台 · 存本机浏览器）
+   配色与站内绿底模块头一致
+   ============================================================= */
+#board{margin:0 12px 16px;}
+.board-hd{
+    background:#169A6C;
+    border:1px solid #04724C;
+    border-bottom:0;
+    display:flex;
+    align-items:center;
+    height:39px;
+    line-height:39px;
+    position:relative;
+}
+.board-hd .board-dot{
+    background:#FF7F00;
+    height:13px;
+    left:1px;
+    overflow:hidden;
+    position:absolute;
+    top:13px;
+    width:3px;
+}
+.board-hd h2{
+    color:#FFFFFF;
+    font-size:14px;
+    font-weight:normal;
+    margin-left:20px;
+}
+.board-hd .board-sub{
+    color:#E4F5EF;
+    font-size:12px;
+    margin-left:10px;
+}
+.board-hd .board-more{
+    color:#FFFFFF;
+    font-size:12px;
+    margin-left:auto;
+    margin-right:14px;
+    text-decoration:none;
+}
+.board-hd .board-more:hover{color:#FFFFFF;text-decoration:underline;}
+.board-bd{
+    background:#FFFFFF;
+    border:1px solid #CDEBDF;
+    border-top:0;
+    padding:12px;
+}
+.board-tip{
+    background:#FFFDF3;
+    border:1px solid #F6E3AE;
+    border-radius:2px;
+    color:#8A6D1F;
+    font-size:12.5px;
+    line-height:1.75;
+    margin-bottom:10px;
+    padding:8px 12px;
+}
+.board-tip b{color:#C8892A;}
+.board-tip a{color:#B26B00;text-decoration:underline;}
+
+/* 表单 */
+.board-form{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px;}
+.board-form input[type="text"],
+.board-form input[type="email"]{
+    background:#FCFDFC;
+    border:1px solid #D7E3DE;
+    border-radius:2px;
+    font:13px/1.6 "Microsoft YaHei",Arial,sans-serif;
+    height:32px;
+    padding:0 9px;
+    width:100%;
+}
+.board-form textarea{
+    background:#FCFDFC;
+    border:1px solid #D7E3DE;
+    border-radius:2px;
+    font:13px/1.7 "Microsoft YaHei",Arial,sans-serif;
+    grid-column:1 / -1;
+    height:74px;
+    padding:7px 9px;
+    resize:vertical;
+    width:100%;
+}
+.board-form input:focus,.board-form textarea:focus{
+    border-color:#169A6C;
+    box-shadow:0 0 0 2px rgba(22,154,108,.12);
+    outline:none;
+}
+.board-actions{
+    align-items:center;
+    display:flex;
+    gap:10px;
+    grid-column:1 / -1;
+}
+.board-count{color:#98A5A1;font-size:12px;}
+.board-msg{color:#C0392B;font-size:12px;}
+.board-msg.ok{color:#169A6C;}
+.board-btn{
+    background:#169A6C;
+    border:1px solid #04724C;
+    border-radius:2px;
+    color:#FFFFFF;
+    cursor:pointer;
+    font:13px/30px "Microsoft YaHei",Arial,sans-serif;
+    margin-left:auto;
+    padding:0 18px;
+}
+.board-btn:hover{background:#0F8A60;}
+.board-btn:active{background:#0B7451;}
+.board-btn[disabled]{background:#9CCFC0;border-color:#9CCFC0;cursor:default;}
+
+/* 留言列表 */
+.board-list{list-style:none;margin:0;padding:0;}
+.board-item{
+    border-top:1px dashed #E4EDE9;
+    padding:10px 0 2px;
+}
+.board-item:first-child{border-top:0;padding-top:2px;}
+.board-meta{
+    align-items:center;
+    display:flex;
+    flex-wrap:wrap;
+    font-size:12.5px;
+    gap:8px;
+    line-height:1.6;
+}
+.board-name{color:#0C6B4C;font-weight:700;}
+.board-owner{
+    background:#D8F3E9;
+    border:1px solid #CDEBDF;
+    color:#0C6B4C;
+    font-size:11px;
+    line-height:18px;
+    padding:0 6px;
+}
+.board-time{color:#9AA5A2;}
+.board-del{
+    background:none;
+    border:0;
+    color:#C0C8C5;
+    cursor:pointer;
+    font-size:12px;
+    margin-left:auto;
+    padding:0;
+}
+.board-del:hover{color:#C0392B;}
+.board-text{
+    color:#3A4744;
+    font-size:13px;
+    line-height:1.8;
+    margin-top:3px;
+    white-space:pre-wrap;
+    word-break:break-word;
+}
+.board-empty{
+    color:#98A5A1;
+    font-size:12.5px;
+    padding:8px 0;
+}
+@media (max-width: 1000px){
+    #board{margin:0 10px 14px;}
+}
+@media (max-width: 700px){
+    .board-hd .board-sub{display:none;}
+    .board-bd{padding:10px;}
+    .board-hd h2{margin-left:14px;}
+    .board-hd .board-more{margin-right:10px;}
+    .board-form{grid-template-columns:1fr;}
+    .board-form textarea,.board-actions{grid-column:1;}
+    .board-form input,.board-form textarea{font-size:14px;}
+    .board-form textarea{height:96px;}
+    .board-btn{margin-left:auto;}
+}

@@ -3,130 +3,322 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>联系我们 - 旭网</title>
-<meta name="description" content="联系旭网：站点收录推荐、失效链接反馈、收录删除请求与使用问题，都可在本页留言。">
-<meta name="keywords" content="旭网,联系我们,留言板,站点收录,链接反馈">
+<title>留言板 - 旭网</title>
+<meta name="description" content="旭网留言板：推荐好站、反馈失效链接、申请删除收录或提出使用问题。本站为纯静态页面，留言保存在访客本机浏览器。">
+<meta name="keywords" content="旭网,留言板,联系我们,站点收录,死链反馈,删除收录">
 <meta name="author" content="https://www.xuw.net/">
 <meta name="copyright" content="旭网">
 <meta name="robots" content="index, follow">
-<meta property="og:title" content="联系我们 - 旭网">
-<meta property="og:description" content="联系旭网：站点收录推荐、失效链接反馈、收录删除请求与使用问题，都可在本页留言。">
+<meta property="og:title" content="留言板 - 旭网">
+<meta property="og:description" content="推荐好站、反馈失效链接、申请删除收录或提出使用问题，都可在本页留言。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.xuw.net/feedback/">
 <meta property="og:image" content="https://www.xuw.net/images/logo.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://www.xuw.net/feedback/" />
 <style>
+:root{
+  --green:#169A6C; --green-d:#04724C; --green-dd:#0C5F42;
+  --mint:#9EDFC8; --mint-l:#D8F3E9; --line:#CDEBDF;
+  --orange:#FF7F00; --orange-l:#FFF4E6;
+  --text:#1F2D2A; --text-2:#5B6B67; --text-3:#8A9995;
+  --bg:#F4F5F7; --card:#FFFFFF;
+}
 *{margin:0;padding:0;box-sizing:border-box}
-body{font:14px/1.7 "\5FAE\8F6F\96C5\9ED1",Arial,sans-serif;background:#f2f2f2;color:#333}
-a{color:#0b61a4;text-decoration:none}
-a:hover{color:#e60012;text-decoration:underline}
-.wrap{max-width:1000px;margin:0 auto;padding:0 10px}
-.top{background:#fff;border-bottom:1px solid #e3e3e3}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;height:44px}
-.top .nav a{font-size:13px;margin-left:14px;color:#666}
-.top .nav a:first-child{margin-left:0}
-.top .logo{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:#333}
-.top .logo img{height:26px;width:auto;display:block}
-.box{background:#fff;border:1px solid #e3e3e3;margin:20px auto 0;padding:26px 26px 30px}
-.hd{border-bottom:1px solid #eee;padding-bottom:14px;margin-bottom:18px}
-.hd h1{font-size:22px;font-weight:700;color:#222;display:inline-block}
-.hd h1 em{font-style:normal;color:#FFBB34}
-.hd p{margin-top:6px;color:#888;font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
-.card{background:#fafafa;border:1px solid #eee;border-radius:3px;padding:12px 14px}
-.card h2{font-size:14px;color:#333;margin-bottom:4px}
-.card p{font-size:12.5px;color:#777;line-height:1.65}
-.tips{background:#fffdf5;border:1px solid #f6e3ae;border-radius:3px;padding:10px 14px;margin-bottom:18px;font-size:13px;color:#8a6d1f}
-.tips b{color:#c8892a}
-#giscusBox{min-height:120px}
-.gs-fallback{display:none;padding:14px 0 4px;color:#888;font-size:13px}
-.foot{text-align:center;color:#888;font-size:12px;padding:18px 10px 30px;line-height:1.9}
-.foot a{margin:0 6px;color:#888}
+html{-webkit-text-size-adjust:100%}
+body{
+  font:14px/1.7 "Microsoft YaHei","PingFang SC","Hiragino Sans GB","Source Han Sans SC",Arial,sans-serif;
+  color:var(--text);
+  background:var(--bg);
+  background-image:linear-gradient(180deg,#FFFFFF 0%,#F7F8FA 40%,#F1F3F6 100%);
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--green-d);text-decoration:none}
+a:hover{text-decoration:underline}
+img{display:block;border:0}
+.wrap{width:100%;max-width:960px;margin:0 auto;padding:0 12px}
+
+/* ---------- 顶栏 ---------- */
+.topbar{background:#FFFFFF;border-bottom:1px solid #E5E7EB}
+.topbar .wrap{display:flex;align-items:center;gap:14px;height:52px}
+.brand{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:700;color:var(--text)}
+.brand img{height:30px;width:auto}
+.brand span{letter-spacing:.5px}
+.brand em{font-style:normal;font-size:12px;font-weight:400;color:var(--text-3);margin-left:2px}
+.tnav{margin-left:auto;display:flex;align-items:center;flex-wrap:wrap;gap:16px}
+.tnav a{font-size:13px;color:var(--text-2)}
+.tnav a:hover{color:var(--green-d)}
+.tnav a.cur{color:var(--orange);font-weight:700}
+
+/* ---------- 面包屑 ---------- */
+.crumb{font-size:12.5px;color:var(--text-3);padding:12px 0 0}
+.crumb a{color:var(--text-2)}
+.crumb i{font-style:normal;margin:0 5px;color:#C6CDD1}
+
+/* ---------- 头图 ---------- */
+.hero{
+  position:relative;
+  background:#FFFFFF;
+  border:1px solid #E8ECEA;
+  box-shadow:0 8px 24px rgba(24,40,80,.06);
+  padding:20px 22px;
+  margin-top:10px;
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px 18px;
+  overflow:hidden;
+}
+.hero:before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
+  background:linear-gradient(180deg,var(--green) 0%,var(--orange) 100%);
+}
+.hero .h-main{min-width:0;flex:1 1 320px}
+.hero h1{font-size:23px;line-height:1.3;font-weight:700;letter-spacing:.5px}
+.hero h1 em{font-style:normal;color:var(--green)}
+.hero p{margin-top:6px;font-size:13px;color:var(--text-2)}
+.hero .h-tags{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto;justify-content:flex-end}
+.hero .h-tags span{
+  background:var(--mint-l);border:1px solid var(--line);color:var(--green-dd);
+  font-size:12px;line-height:26px;padding:0 11px;border-radius:2px;white-space:nowrap;
+}
+
+/* ---------- 布局 ---------- */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 268px;gap:14px;margin:14px 0 22px;align-items:start}
+
+/* 卡片头：与站内绿底模块头一致 */
+.panel{background:var(--card);border:1px solid var(--line);box-shadow:0 4px 14px rgba(24,40,80,.04)}
+.panel-hd{
+  background:var(--green);border-bottom:1px solid var(--green-d);
+  height:40px;line-height:40px;padding:0 14px 0 16px;display:flex;align-items:center;gap:10px;
+}
+.panel-hd h2{font-size:14px;color:#FFFFFF;font-weight:400;position:relative;padding-left:11px}
+.panel-hd h2:before{content:"";position:absolute;left:0;top:12px;width:3px;height:14px;background:var(--orange)}
+.panel-hd .hd-note{margin-left:auto;font-size:12px;color:#DFF3EC}
+.panel-bd{padding:14px 16px 16px}
+
+/* 说明条 */
+.notice{
+  display:flex;gap:10px;
+  background:#FFFDF3;border:1px solid #F3E2AE;border-radius:3px;
+  padding:10px 12px;margin-bottom:14px;font-size:12.5px;line-height:1.75;color:#836525;
+}
+.notice b{color:#C08A22;font-weight:700;white-space:nowrap}
+
+/* 表单 */
+.bf{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bf input[type="text"]{
+  background:#FCFDFC;border:1px solid #D7E3DE;border-radius:2px;
+  font:13px/1.6 "Microsoft YaHei",Arial,sans-serif;height:34px;padding:0 10px;width:100%;
+}
+.bf textarea{
+  background:#FCFDFC;border:1px solid #D7E3DE;border-radius:2px;
+  font:13px/1.7 "Microsoft YaHei",Arial,sans-serif;grid-column:1 / -1;height:88px;padding:8px 10px;resize:vertical;width:100%;
+}
+.bf input:focus,.bf textarea:focus{border-color:var(--green);box-shadow:0 0 0 2px rgba(22,154,108,.12);outline:none}
+.bf-foot{align-items:center;display:flex;flex-wrap:wrap;gap:10px;grid-column:1 / -1;margin-top:2px}
+.bf-count{color:#98A5A1;font-size:12px}
+.bf-msg{color:#C0392B;font-size:12px}
+.bf-msg.ok{color:var(--green)}
+.btn{
+  background:var(--green);border:1px solid var(--green-d);border-radius:2px;color:#FFFFFF;cursor:pointer;
+  font:13px/32px "Microsoft YaHei",Arial,sans-serif;padding:0 20px;
+}
+.btn:hover{background:#0F8A60}
+.btn:active{background:#0B7451}
+.btn.ghost{
+  background:#FFFFFF;border:1px solid #D7E3DE;color:#5B6B67;
+  font-size:12px;line-height:28px;padding:0 12px;
+}
+.btn.ghost:hover{background:#F6FAF8;color:var(--green-d)}
+
+/* 列表 */
+.list-head{
+  align-items:center;border-top:1px solid #EDF2F0;display:flex;gap:10px;
+  margin-top:16px;padding-top:12px;
+}
+.list-head h3{font-size:13px;font-weight:700;color:var(--text)}
+.list-head .mine{color:var(--text-3);font-size:12px}
+.list-head .right{margin-left:auto;text-align:right}
+.board-list{list-style:none}
+.board-item{border-top:1px dashed #E9EFEC;padding:11px 0 3px}
+.board-item:first-child{border-top:0;padding-top:4px}
+.board-meta{align-items:center;display:flex;flex-wrap:wrap;gap:8px;font-size:12.5px;line-height:1.6}
+.board-name{color:var(--green-dd);font-weight:700}
+.board-owner{
+  background:var(--mint-l);border:1px solid var(--line);color:var(--green-dd);
+  font-size:11px;line-height:18px;padding:0 6px;
+}
+.board-time{color:var(--text-3)}
+.board-del{background:none;border:0;color:#C3CBC8;cursor:pointer;font-size:12px;margin-left:auto;padding:0}
+.board-del:hover{color:#C0392B}
+.board-text{color:#3A4744;font-size:13px;line-height:1.85;margin-top:3px;white-space:pre-wrap;word-break:break-word}
+.avatar{
+  align-items:center;background:var(--mint-l);border:1px solid var(--line);border-radius:50%;
+  color:var(--green-dd);display:inline-flex;font-size:12px;height:24px;justify-content:center;width:24px;
+}
+.bname-row{display:flex;align-items:center;gap:7px}
+
+/* 侧栏 */
+.side{display:flex;flex-direction:column;gap:14px}
+.side .panel-hd{height:36px;line-height:36px;padding-left:14px}
+.side .panel-hd h2{font-size:13px}
+.side .panel-hd h2:before{top:11px;height:13px}
+.side .panel-bd{padding:10px 12px 12px}
+.rule{list-style:none}
+.rule li{position:relative;padding:0 0 0 16px;margin:7px 0;font-size:12.5px;line-height:1.7;color:var(--text-2)}
+.rule li:before{content:"";position:absolute;left:2px;top:8px;width:6px;height:6px;background:var(--mint);border:1px solid var(--green);border-radius:50%}
+.rule li b{color:var(--text)}
+.links{list-style:none}
+.links li{border-bottom:1px dashed #E9EDEB}
+.links li:last-child{border-bottom:0}
+.links a{display:flex;align-items:center;justify-content:space-between;font-size:13px;padding:8px 2px;color:var(--text-2)}
+.links a:hover{color:var(--green-d);text-decoration:none}
+.links a span{color:#C3CBC8;font-size:12px}
+.meta{font-size:12.5px;color:var(--text-3);line-height:1.8}
+.meta b{color:var(--text-2);font-weight:400}
+
+/* 页脚 */
+.foot{border-top:1px solid #E5E7EB;background:#FFFFFF}
+.foot .wrap{padding:16px 12px 22px;text-align:center;font-size:12.5px;color:var(--text-3);line-height:1.9}
+.foot a{color:var(--text-2);margin:0 7px}
+.foot .copy{margin-top:4px;color:#9AA5A2}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  .side{order:2}
+}
 @media (max-width:700px){
-  .top .wrap{height:auto;flex-wrap:wrap;padding:8px 10px;gap:6px}
-  .top .nav a{margin-left:10px;font-size:12px}
-  .box{margin-top:12px;padding:16px 12px 20px}
-  .hd h1{font-size:19px}
-  .grid{grid-template-columns:1fr;gap:8px}
+  .topbar .wrap{height:auto;padding:9px 12px;flex-wrap:wrap;gap:8px 12px}
+  .brand img{height:26px}
+  .brand{font-size:15px}
+  .brand em{display:none}
+  .tnav{gap:12px}
+  .hero{padding:16px}
+  .hero h1{font-size:20px}
+  .hero .h-tags{margin-left:0;justify-content:flex-start}
+  .hero p{font-size:12.5px}
+  .panel-bd{padding:12px}
+  .notice{display:block}
+  .notice b{display:block;margin-bottom:2px}
+  .bf{grid-template-columns:1fr}
+  .bf textarea,.bf-foot{grid-column:1}
+  .bf input[type="text"],.bf textarea{font-size:14px}
+  .bf textarea{height:132px}
+  .btn{flex:1 1 auto}
+}
+@media (max-width:420px){
+  .hero h1{font-size:18px}
+  .hero .h-tags span{font-size:11px;line-height:24px;padding:0 8px}
 }
 </style>
 </head>
 <body>
-<div class="top"><div class="wrap">
-  <a class="logo" href="../index.html"><img src="../images/logo.png" alt="旭网" />旭网导航</a>
-  <span class="nav">
-    <a href="../index.html">首页</a><a href="../xinwen.html">新闻</a><a href="../dianying.html">影视</a><a href="../youxi.html">游戏</a><a href="../ruanjian.html">软件</a><a href="../zhaopin.html">招聘</a>
+
+<div class="topbar"><div class="wrap">
+  <a class="brand" href="../index.html" title="旭网导航"><img src="../images/logo.png" alt="旭网" /><span>旭网导航</span><em>www.xuw.net</em></a>
+  <span class="tnav">
+    <a href="../index.html">首页</a>
+    <a href="../xinwen.html">新闻</a>
+    <a href="../dianying.html">影视</a>
+    <a href="../youxi.html">游戏</a>
+    <a href="../ruanjian.html">软件</a>
+    <a href="../zhaopin.html">招聘</a>
+    <a class="cur" href="index.html">留言板</a>
   </span>
 </div></div>
 
 <div class="wrap">
-  <div class="box">
-    <div class="hd">
-      <h1>联系<em>我们</em></h1>
-      <p>站点收录推荐 · 失效链接反馈 · 收录删除请求 · 使用问题，都可以在下面留言</p>
-    </div>
+  <div class="crumb"><a href="../index.html">首页</a><i>›</i><a href="../index.html">全部分类</a><i>›</i><span>留言板</span></div>
 
-    <div class="grid">
-      <div class="card">
-        <h2>推荐好站</h2>
-        <p>把网址和一句话简介写在留言里，审核后会加入对应分类。</p>
-      </div>
-      <div class="card">
-        <h2>失效 / 报错</h2>
-        <p>发现死链或跳到无关页面，留言时附上具体网址，会尽快处理。</p>
-      </div>
-      <div class="card">
-        <h2>删除收录</h2>
-        <p>站方要求撤下收录，请说明网址与身份，核实后立即移除。</p>
-      </div>
+  <div class="hero">
+    <div class="h-main">
+      <h1>旭网<em>留言板</em></h1>
+      <p>推荐好站、反馈死链、申请删除收录，或提出任何使用问题 —— 一条留言就够。</p>
     </div>
+    <div class="h-tags">
+      <span>推荐好站</span><span>失效 / 报错</span><span>申请删除收录</span><span>使用问题</span>
+    </div>
+  </div>
 
-    <div class="tips">
-      <b>说明：</b>本站是纯静态页面（无数据库、无后台），留言区由 GitHub Discussions 承载，发表留言需登录 GitHub 免费账号；也可直接到
-      <a href="https://github.com/intnetcn/com/discussions/categories/general" target="_blank" rel="noopener">GitHub 讨论区</a>
-      留言。请勿发布广告或与本站无关的推广内容。
-    </div>
+  <div class="layout">
+    <!-- 左：留言区 -->
+    <section class="panel">
+      <div class="panel-hd">
+        <h2>留言区</h2>
+        <span class="hd-note">纯静态 · 免登录 · 不需注册</span>
+      </div>
+      <div class="panel-bd">
+        <div class="notice">
+          <b>先看一眼：</b>本站是纯静态页面，没有后台也没有数据库。留言填写后会立刻显示在下面，并保存在<b>你当前浏览器</b>的本地存储里；不会上传到任何服务器，别人看不到，换设备或清缓存后会消失。首页与本页共用同一份本机留言。
+        </div>
 
-    <div id="giscusBox">
-      <script src="https://giscus.app/client.js"
-        data-repo="intnetcn/com"
-        data-repo-id="R_kgDOWYArLg"
-        data-category="General"
-        data-category-id="DIC_kwDOWYArLs4DObNp"
-        data-mapping="pathname"
-        data-strict="0"
-        data-reactions-enabled="1"
-        data-emit-metadata="0"
-        data-input-position="top"
-        data-theme="light"
-        data-lang="zh-CN"
-        data-loading="lazy"
-        crossorigin="anonymous"
-        async>
-      </script>
-    </div>
-    <div class="gs-fallback" id="gsFallback">
-      留言区加载较慢或被浏览器拦截时，可直接前往
-      <a href="https://github.com/intnetcn/com/discussions/categories/general" target="_blank" rel="noopener">GitHub 讨论区</a>
-      查看和发表留言。
-    </div>
+        <form class="bf" id="boardForm" autocomplete="off">
+          <input type="text" id="boardName" maxlength="20" placeholder="昵称（必填，20 字内）" />
+          <input type="text" id="boardMail" maxlength="80" placeholder="邮箱（选填，只存本机）" />
+          <textarea id="boardText" maxlength="500" placeholder="留言内容，例如：&#10;· 推荐一个好站：网址 + 一句话简介 + 适合的分类&#10;· 报个错：具体网址 + 现象（打不开 / 跳到广告页）&#10;· 申请删除收录：网址 + 身份说明"></textarea>
+          <div class="bf-foot">
+            <span class="bf-count" id="boardCount">0 / 500</span>
+            <span class="bf-msg" id="boardMsg"></span>
+            <button type="submit" class="btn">发表留言</button>
+          </div>
+        </form>
+
+        <div class="list-head">
+          <h3>留言</h3>
+          <span class="mine" id="boardMine">本机还没有留言</span>
+          <span class="right"><button type="button" class="btn ghost" id="boardClear" style="display:none">清空本机留言</button></span>
+        </div>
+        <ul class="board-list" id="boardList"></ul>
+      </div>
+    </section>
+
+    <!-- 右：须知 / 入口 / 关于 -->
+    <aside class="side">
+      <section class="panel">
+        <div class="panel-hd"><h2>留言怎么写</h2></div>
+        <div class="panel-bd">
+          <ul class="rule">
+            <li><b>推荐好站</b>：网址 + 一句话简介 + 适合的分类，越具体越好。</li>
+            <li><b>失效报错</b>：附具体网址和现象（打不开 / 跳到广告页 / 变成赌博站）。</li>
+            <li><b>删除收录</b>：站方申请撤下，写明网址与身份，核实后立即移除。</li>
+            <li><b>文明留言</b>：请勿写广告、违法或与本站无关的推广。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-hd"><h2>快速入口</h2></div>
+        <div class="panel-bd">
+          <ul class="links">
+            <li><a href="../index.html">旭网首页<span>›</span></a></li>
+            <li><a href="../index.html#bd">全部分类<span>›</span></a></li>
+            <li><a href="../aihao.html">爱好<span>›</span></a></li>
+            <li><a href="../zhiye.html">职业<span>›</span></a></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-hd"><h2>关于本站</h2></div>
+        <div class="panel-bd">
+          <p class="meta">
+            旭网是一个人工核对的中文网址导航，<b>只收录公开可访问的网站</b>，不含需登录或付费才能打开的内容。<br />
+            站点为纯静态部署：<b>无数据库、无后台、无跟踪脚本</b>。
+          </p>
+        </div>
+      </section>
+    </aside>
   </div>
 </div>
 
-<div class="foot">
-  <a href="../index.html">旭网首页</a>|<a href="../index.html">全部分类</a>|<a href="https://github.com/intnetcn/com/discussions/categories/general" target="_blank" rel="noopener">GitHub 讨论区</a>
-  <br />旭网导航 · 本站仅收录公开可访问的网站链接
-</div>
+<div class="foot"><div class="wrap">
+  <a href="../index.html">旭网首页</a>|<a href="index.html">留言板</a>|<a href="../index.html#bd">全部分类</a>
+  <div class="copy">旭网导航 · 本站仅收录公开可访问的网站链接</div>
+</div></div>
 
-<script>
-(function(){
-  setTimeout(function(){
-    var box=document.getElementById('giscusBox'),fb=document.getElementById('gsFallback');
-    if(!box){return;}
-    if(!box.querySelector('iframe')){fb.style.display='block';}
-  },6000);
-})();
-</script>
+<script src="../js/board.js?20261227board"></script>
 </body>
 </html>
