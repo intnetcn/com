@@ -1348,3 +1348,74 @@ p.c_fcopyright{
     .board-form textarea{height:96px;}
     .board-btn{margin-left:auto;}
 }
+
+/* =============================================================
+   2026-12-27 12) 窄屏链接名允许两行（取消省略号裁切）
+   13) 手机端首页侧栏（实用工具）置顶
+   ============================================================= */
+@media (max-width: 1000px){
+    /* 分类页格子：float 列 -> 弹性换行，行高自动，两行内显示完整名称 */
+    #doc1 #bd div.mod-secpage .bd{
+        display:flex;
+        flex-wrap:wrap;
+        align-items:stretch;
+    }
+    #doc1 #bd div.mod-secpage span{
+        align-items:center;
+        display:flex;
+        flex:0 0 calc(100% / 6);
+        float:none;
+        height:auto;
+        line-height:1.35;
+        max-width:none;
+        min-height:32px;
+        overflow:hidden;
+        overflow-wrap:break-word;
+        padding:4px 8px;
+        text-overflow:clip;
+        white-space:normal;
+        width:auto;
+        word-break:break-word;
+    }
+    #doc1 #bd div.mod-secpage span a{
+        display:-webkit-box;
+        -webkit-line-clamp:2;
+        -webkit-box-orient:vertical;
+        max-width:100%;
+        overflow:hidden;
+    }
+    /* 8 列网格格子（首页各模块 / 分类页模块） */
+    .mod dd{
+        align-items:center;
+        display:flex;
+        height:auto;
+        line-height:1.35;
+        min-height:30px;
+        overflow-wrap:break-word;
+        padding:3px 4px;
+        text-overflow:clip;
+        white-space:normal;
+        word-break:break-word;
+    }
+    .mod dd.more{justify-content:center;}
+    .mod dd a{
+        display:-webkit-box;
+        -webkit-line-clamp:2;
+        -webkit-box-orient:vertical;
+        max-width:100%;
+        overflow:hidden;
+    }
+}
+@media (max-width: 700px){
+    #doc1 #bd div.mod-secpage span{flex:0 0 calc(100% / 3);}
+}
+@media (max-width: 420px){
+    #doc1 #bd div.mod-secpage span{flex:0 0 calc(100% / 2);}
+}
+
+/* 13) 手机端：首页侧栏置顶（#doc2 为首页，分类页 #doc1 不受影响） */
+@media (max-width: 700px){
+    #doc2 #bd{display:flex;flex-direction:column;}
+    #doc2 #bd > .yao-b{order:-1;width:100%;}
+    #doc2 #bd > #yao-main{order:2;margin-left:0;width:100%;}
+}
