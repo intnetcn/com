@@ -1,7 +1,8 @@
 # robots.txt - 旭网导航（纯静态站）
 User-agent: *
 Allow: /
-Disallow: /feedback/
+
+# 留言板 /feedback/ 已是纯静态页（giscus），允许收录
 
 # 外链跳转中间页（页面内已 noindex,nofollow，无需 Disallow）
 #   /go.html
