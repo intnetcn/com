@@ -1050,3 +1050,125 @@ p.c_fcopyright{
 #doc1 #bd div.mod-secpage span:hover, #bottomNav dd:hover, .mod-tools li:hover {
     background-color: #9EDFC8 !important;
 }
+/* =============================================================
+   2026-12-26 手机端 / 窄屏适配（新增块，桌面 960px 版式保持不变）
+   断点：≤1000px 容器流式 + 头部折行 + 边距收敛
+         ≤700px  单栏 + 表格网格降列 + 页脚折行
+         ≤420px  小屏手机微调
+   说明：viewport 早已存在，此处只做布局本身，二者必须同时生效
+   ============================================================= */
+@media (max-width: 1000px){
+    html{-webkit-text-size-adjust:100%;}
+    body{background-attachment:scroll,scroll;}
+
+    /* ---------- 1) 容器：960 定宽 -> 流式 ---------- */
+    #doc1,#doc2{
+        width:100%;
+        max-width:960px;
+        box-sizing:border-box;
+        margin:8px auto 16px;
+        box-shadow:0 -1px 0 #EAECEF, 0 6px 18px rgba(24,40,80,.06);
+    }
+    #top .top-wrap{
+        width:100%;
+        max-width:960px;
+        box-sizing:border-box;
+        padding:8px 12px;
+        flex-wrap:wrap;
+    }
+    #top .top-links a{margin-right:14px;font-size:13px;}
+    #top .top-sethome{font-size:13px;}
+
+    /* ---------- 2) 头部：logo/日历同排，天气单起一行横向滑动 ---------- */
+    #doc2 #hd,#doc1 #hd{padding:10px 0 0;}
+    .hd-top{flex-wrap:wrap;padding:0 10px 10px;}
+    .hd-logo{width:150px;flex:0 0 150px;}
+    .hd-cal{border-right:0;padding:0 12px;min-width:0;}
+    .hd-weather{
+        flex:1 1 100%;
+        justify-content:flex-start;
+        margin-top:8px;
+        padding:8px 0 0;
+        border-top:1px solid #EFEFEF;
+    }
+    .wt-city{padding-right:10px;}
+    .wt-list{
+        flex:1 1 auto;
+        overflow-x:auto;
+        -webkit-overflow-scrolling:touch;
+    }
+    .wt-item{flex:0 0 96px;width:auto;}
+
+    /* ---------- 3) 搜索区 ---------- */
+    #doc2 #searchWrap,#doc1 #searchWrap{margin:0 10px 12px;padding:8px 9px 9px;}
+    #searchWrap .se-bar{padding:2px 0 8px;}
+    #searchWrap .se-main{flex-wrap:wrap;}
+    #searchWrap #logos{margin-right:8px;}
+    #searchWrap .s-btn{width:96px;}
+    .sg-wrap{max-width:100%;}
+
+    /* ---------- 4) 内容区边距收敛 ---------- */
+    #doc1 #bd,#doc2 #bd{box-sizing:border-box;}
+    .yao-b,#yao-main .yao-b{box-sizing:border-box;}
+    .mod-side{margin:4px 10px 14px;}
+    #doc1 #bd div.mod-secpage{margin:0 10px 10px;}
+    #doc1 #crumble{margin:8px 10px;}
+    .mod dl{margin:0 10px 12px;}
+    #bottomNav dl{margin:10px;}
+    #icp{margin:22px 10px;line-height:26px;}
+}
+
+@media (max-width: 700px){
+    /* ---------- 5) 两栏 -> 单栏（侧栏落到正文下方） ---------- */
+    .yao-b{float:none;width:100%;border-width:0;}
+    #yao-main{float:none;width:100%;margin-left:0;}
+    #yao-main .yao-b{float:none;width:100%;margin-left:0;border-width:0;}
+    .oneborder{border-width:0;background-color:transparent;}
+    #bd{overflow:visible;}
+    .mod-side{margin:0 10px 14px;}
+
+    /* ---------- 6) 表格网格降列：8 列 -> 2 列，分类名独占一行 ---------- */
+    .mod dl{grid-template-columns:repeat(2,1fr);}
+    .mod dt{grid-column:1 / -1;text-align:left;padding:0 10px;}
+    #recommendLinks{grid-template-columns:repeat(2,1fr);}
+    .mod-scommon .bd div{grid-template-columns:repeat(2,1fr);}
+    #doc1 #bd div.mod-secpage span{width:33.3333%;}
+
+    /* ---------- 7) 页脚常用网站折行 ---------- */
+    #bottomNav dt{flex:0 0 100%;text-align:left;padding:0 10px;}
+    #bottomNav dd{flex:1 1 40%;}
+
+    /* ---------- 8) 头部再收紧 ---------- */
+    .hd-logo{width:130px;flex:0 0 130px;}
+    .hd-cal b{font-size:14px;}
+    .hd-cal span{font-size:12px;}
+    .wt-item{flex:0 0 84px;}
+    .wt-item i{font-size:20px;line-height:26px;}
+    .mod-news h3 .more{margin-right:10px;}
+    #icp{font-size:12px;margin:18px 10px;line-height:24px;}
+
+    /* ---------- 9) 搜索联想下拉不要超出屏宽 ---------- */
+    .sg-wrap{width:100%!important;left:0;right:auto;box-sizing:border-box;}
+    .sob-wrap{display:none;}
+}
+
+@media (max-width: 420px){
+    /* ---------- 10) 小屏手机：搜索框独占一行 ---------- */
+    #searchWrap #logos{flex:0 0 100%;margin:0 0 8px 2px;}
+    #searchWrap #logos em{font-size:22px;}
+    #searchWrap .s-btn{width:84px;font-size:15px;}
+    #doc1 #bd div.mod-secpage span{width:50%;}
+    .mod dt,.mod dd{font-size:12px;}
+    .hd-logo{width:118px;flex:0 0 118px;}
+    .wt-item{flex:0 0 76px;}
+}
+
+/* ---------- 11) 窄屏补充：天气折行（不横向滚动）、平板宽度网格降列 ---------- */
+@media (max-width: 1000px){
+    .wt-list{flex-wrap:wrap;overflow:visible;}
+    .wt-item{flex:1 1 92px;width:auto;}
+}
+@media (min-width: 701px) and (max-width: 860px){
+    .mod dl{grid-template-columns:58px repeat(3,1fr);}
+    #recommendLinks{grid-template-columns:repeat(3,1fr);}
+}
