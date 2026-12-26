@@ -675,31 +675,6 @@
         <!-- 底部 -->
         <div id="ft">
             <!-- 常用软件/游戏专区/Chrome app -->
-<!-- 留言板 -->
-        <div id="board">
-            <div class="board-hd">
-                <span class="board-dot"></span>
-                <h2>留言板</h2>
-                <span class="board-sub">推荐好站 · 失效报错 · 删除收录 · 使用问题</span>
-                <a class="board-more" href="feedback/">留言板说明 &raquo;</a>
-            </div>
-            <div class="board-bd">
-                <div class="board-tip"><b>纯静态留言板：</b>本站没有后台也没有数据库，留言只保存在你自己的浏览器里，不会上传到任何服务器；换设备或清缓存后会消失。想长期留存请截图保存。</div>
-                <form class="board-form" id="boardForm" autocomplete="off">
-                    <input type="text" id="boardName" maxlength="20" placeholder="昵称（必填）" />
-                    <input type="text" id="boardMail" maxlength="80" placeholder="邮箱（选填，仅存本机）" />
-                    <textarea id="boardText" maxlength="500" placeholder="留言内容：想推荐的网站 / 打不开的链接 / 想撤下的收录…"></textarea>
-                    <div class="board-actions">
-                        <span class="board-count" id="boardCount">0 / 500</span>
-                        <span class="board-msg" id="boardMsg"></span>
-                        <button type="submit" class="board-btn">发表留言</button>
-                    </div>
-                </form>
-                <ul class="board-list" id="boardList"></ul>
-                <script src="js/board.js?20261227fit"></script>
-            </div>
-        </div>
-        
 <div id="bottomNav">
             <dl>
         <dt>游戏专区：</dt>
@@ -731,6 +706,30 @@
                         <dd class="more"><a href="cool.html" target="_blank">更多&raquo;</a></dd>
     </dl>
     </div>
+            <!-- 留言板 -->
+        <div id="board">
+            <div class="board-hd">
+                <span class="board-dot"></span>
+                <h2>留言板</h2>
+                <span class="board-sub">推荐好站 · 失效报错 · 删除收录 · 使用问题</span>
+                <a class="board-more" href="feedback/">留言板说明 &raquo;</a>
+            </div>
+            <div class="board-bd">
+                <div class="board-tip"><b>纯静态留言板：</b>本站没有后台也没有数据库，留言只保存在你自己的浏览器里，不会上传到任何服务器；换设备或清缓存后会消失。想长期留存请截图保存。</div>
+                <form class="board-form" id="boardForm" autocomplete="off">
+                    <input type="text" id="boardName" maxlength="20" placeholder="昵称（必填）" />
+                    <input type="text" id="boardMail" maxlength="80" placeholder="邮箱（选填，仅存本机）" />
+                    <textarea id="boardText" maxlength="500" placeholder="留言内容：想推荐的网站 / 打不开的链接 / 想撤下的收录…"></textarea>
+                    <div class="board-actions">
+                        <span class="board-count" id="boardCount">0 / 500</span>
+                        <span class="board-msg" id="boardMsg"></span>
+                        <button type="submit" class="board-btn">发表留言</button>
+                    </div>
+                </form>
+                <ul class="board-list" id="boardList"></ul>
+                <script src="js/board.js?20261227fit"></script>
+            </div>
+        </div>
             <div id="icp">
 <p class="c_fcopyright">Copyright © <a href="https://www.xuw.net/" target="_self" style="color:blue">旭网</a>
      </p>
