@@ -1,6 +1,10 @@
+# robots.txt - 旭网导航（纯静态站）
 User-agent: *
 Allow: /
 Disallow: /feedback/
+
+# 外链跳转中间页（页面内已 noindex,nofollow，无需 Disallow）
+#   /go.html
 
 # 站点地图
 Sitemap: https://www.xuw.net/sitemap.xml
